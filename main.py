@@ -11,19 +11,83 @@ def run1():
     turn_to(90)
 
 def run2():
+    """
+    The Seed Heist
+    missions 2 and 3
+    100% accuracy/consistency
+    """
     set_values("bare")
-    straight(400)
-    straight(-125, speed=540, accel=(500, 500))
-    turn_to(0)
-    straight(-210)
+    straight(390)
+    straight(-350, accel=(500, 500))
+    print(robot.angle())
+    # turn_to(0)
+    # straight(-210)
+    # turn_to(45)
+    # straight(200)
+    # turn_to(50)
     turn_to(45)
-    straight(200)
-    turn_to(50)
+    run_motor(ra, speed=-540, seconds=1.125)
+    straight(525)
+    run_motor(ra, speed=540, seconds=0.7)
+    straight(-475)
+
+def run3():
+    """
+    """
+    return
+def run4():
+    """
+    Ant Evicting
+    missions 6, 7, 11
+    """
+    set_values("bare")
+    straight(490)
+    turn_to(-17)
+    straight(35)
+    run_motor(ra, seconds=0.8, wait_done=True)
+    turn_to(-55)
+    straight(226)
+    turn_to(3)
+    straight(185, speed=50)
+    # straight(-30, speed=250)
+    # turn_to(10)
+    straight(-130)
+    straight(50)
+    # straight(-100)
+    turn_to(-17)
+    straight(-730)
+
+
+def run5():
+    """
+    """
+    return
+def run6():
+    """
+    Eat Nuts!
+    mission 14
+    100% accuracy/consistency
+    """
+    set_values("bare")
+    straight(310)
+    run_motor(la, speed=-540, seconds=0.85, wait_done=True)
+    straight(30)
+    run_motor(ra, speed=-350, seconds=3.25, wait_done=True)
+    straight(-45)
+    straight(45)
+    run_motor(la, speed=540, seconds=1)
+    wait(250)
+    straight(-400)
+
 
 
 RUNS = {
     1: run1,
     2: run2,
+    3: run3,
+    4: run4,
+    5: run5,
+    6: run6
 }
 
 start_menu(RUNS)
