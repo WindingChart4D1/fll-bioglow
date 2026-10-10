@@ -39,23 +39,25 @@ def run4():
     """
     Ant Evicting
     missions 6, 7, 11
+    seems to be mostly consistent, very occasionally misses the seed 
     """
     set_values("bare")
     straight(490)
-    turn_to(-17)
+    turn_to(-15)
     straight(35)
-    run_motor(ra, seconds=0.8, wait_done=True)
+    run_motor(ra, seconds=0.85, wait_done=True)
     turn_to(-55)
     straight(226)
-    turn_to(3)
-    straight(185, speed=50)
-    # straight(-30, speed=250)
-    # turn_to(10)
-    straight(-130)
-    straight(50)
+    turn_to(-2.5)
+    straight(160, speed=50)
+    straight(-30, speed=250)
+    turn_to(10)
+    straight(-80)
+    straight(80)
+    turn_to(13, absolute=False)
     # straight(-100)
     turn_to(-17)
-    straight(-730)
+    straight(-750)
 
 
 def run5():
