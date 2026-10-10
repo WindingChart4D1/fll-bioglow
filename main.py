@@ -2,8 +2,8 @@ from robot_setup import *
 
 """
 straight(distance(mm), speed(max 540), accel(max 1000, 1000))
-turn_to(degrees, absolute=True)
-run_motor(motor, degrees, speed(in degrees), wait_done=False)
+turn_to(heading, absolute=True, wait_done=True)
+run_motor(motor, degrees, speed=500, wait_done=False)
 """
 
 def run1():
