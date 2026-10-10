@@ -4,45 +4,55 @@ from pybricks.parameters import Direction, Port, Button, Side, Stop
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait, StopWatch
 
-#defining robot values
+# defining robot values
 hub = PrimeHub()
 hub.display.orientation(up=Side.LEFT)
 hub.imu.settings(heading_correction=361)
 
-lm = Motor(Port.E, Direction.COUNTERCLOCKWISE)
-rm = Motor(Port.A)
-la = Motor(Port.B)
-ra = Motor(Port.F)
+lm = Motor(Port.E, Direction.COUNTERCLOCKWISE) # left drive motor
+rm = Motor(Port.A) # right drive motor
+la = Motor(Port.F) # left attachment motor
+ra = Motor(Port.B) # right attachment motor
 robot = DriveBase(lm, rm, wheel_diameter=62.4, axle_track=137.5)
 robot.use_gyro(True)
 
-#settings for each setting of robot
+# settings for each setting of robot
 VALUES = {
-    "bare": {"speed": 415, "accel": (1000, 500), "turn_rate": 90, "turn_accel": 300},
+    "bare": {"speed": 540, "accel": (1000, 500), "turn_rate": 90, "turn_accel": 300},
 }
 
 def set_values(setting):
     v = VALUES[setting]
     robot.settings(straight_speed=v["speed"], straight_acceleration=v["accel"], turn_rate=v["turn_rate"], turn_acceleration=v["turn_accel"])
 
-#wrapper functions
+# wrapper functions
 def straight(distance, speed=None, accel=None, then=Stop.HOLD):
     old = robot.settings()
 
-    robot.settings(straight_speed=speed if speed is not None else old[0], straight_acceleration=accel if accel is not None else old[1])
+    if speed is None:
+        speed = old[0]
+    if accel is None:
+        accel = old[1]
+
+    robot.settings(straight_speed=speed, straight_acceleration=accel)
     robot.straight(distance, then=then)
 
     robot.settings(straight_speed=old[0], straight_acceleration=old[1])
 
-def turn_to(heading, absolute=True):
-    robot.turn(heading, absolute=absolute)
+def turn_to(heading, absolute=True, wait_done=True):
+    robot.turn(heading, absolute=absolute, wait=wait_done)
 
-def run_motor(motor, degrees, speed, wait_done=False):
-    motor.run_angle(speed, degrees, wait=wait_done)
+def run_motor(motor, degrees=None, speed=500, seconds=None, wait_done=False):
+    if seconds is not None:
+        motor.run_time(speed, seconds * 1000, wait=wait_done)
+    elif degrees is not None:
+        motor.run_angle(speed, degrees, wait=wait_done)
+    else:
+        raise ValueError("run_motor() needs degrees or seconds")
 
-#menu code
+# menu code
 
-#what leds to turn on in each row for each digit
+# what leds to turn on in each row for each digit
 DIGITS = {
     0: ["111", "101", "101", "101", "111"],
     1: ["010", "110", "010", "010", "111"],
@@ -90,24 +100,26 @@ def menu(options, index):
 
 # main menu loop
 def start_menu(runs):
-        while not hub.imu.ready():
+    while not hub.imu.ready():
+        wait(10)
+
+    options = sorted(runs.keys())
+    index = 0
+
+    while True:
+        index = menu(options, index)
+        selected = options[index]
+
+        robot.reset()
+        try:
+            runs[selected]()
+        except Exception as e:
+            print("program", selected, "error:", e)
+
+        timer = StopWatch()
+        while not (la.done() and ra.done() and robot.done()) and timer.time() < 5000:
             wait(10)
-
-        options = sorted(runs.keys())
-        index = 0
-
-        while True:
-            index = menu(options, index)
-            selected = options[index]
-
-            robot.reset()
-            try:
-                runs[selected]()
-            except Exception as e:
-                print("program", selected, "error:", e)
-            robot.stop(); la.stop(); ra.stop()
-
-
+        robot.stop(); la.stop(); ra.stop()
 
 # robot.straight(500) #forward distance in mm
 
