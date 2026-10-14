@@ -47,23 +47,30 @@ def run4():
     straight(35)
     run_motor(ra, seconds=0.85, wait_done=True)
     turn_to(-55)
-    straight(226)
-    turn_to(-2.5)
-    straight(160, speed=50)
-    straight(-30, speed=250)
-    turn_to(10)
+    straight(219)
+    turn_to(0) #-2.5
+    straight(140, speed=200) #50
+    # straight(-12, speed=250)
+    turn_to(19)
     straight(-80)
-    straight(80)
-    turn_to(13, absolute=False)
-    # straight(-100)
-    turn_to(-17)
+    straight(60)
+    straight(-55)
+    turn_to(-25)
     straight(-750)
 
 
 def run5():
     """
+    mission 13 + pick up seed
     """
-    return
+    set_values("bare")
+    turn_to(32.5)
+    straight(400)
+    # turn_to(13, absolute=False)
+    run_motor(ra, seconds=1, wait_done=True)
+    # turn_to(30)
+    straight(275)
+    run_motor(la, speed=540, seconds=1, wait_done=True)
 def run6():
     """
     Eat Nuts!
