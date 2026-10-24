@@ -33,8 +33,25 @@ def run2():
 
 def run3():
     """
+    Placeholder name
+    drone
     """
-    return
+    set_values("bare")
+    straight(600, accel=(100, 1000))
+    turn_to(-21)
+    straight(55)
+    turn_to(-25)
+    straight(-25)
+    turn_to(-28, absolute=False)
+    straight(20)
+    run_motor(la, seconds=1, speed=540)
+    wait(1000)
+    turn_to(0)
+    straight(-10)
+    run_motor(lm, seconds=1, speed=-540, wait_done=False); run_motor(rm, seconds=1, speed=-200, wait_done=False)
+    wait(1500)
+    run_motor(lm, seconds=1, speed=200, wait_done=False); run_motor(rm, seconds=1, speed=540, wait_done=False)
+    wait(1500)
 def run4():
     """
     Ant Evicting
@@ -64,13 +81,18 @@ def run5():
     mission 13 + pick up seed
     """
     set_values("bare")
-    turn_to(32.5)
-    straight(400)
-    # turn_to(13, absolute=False)
+    straight(35)
+    turn_to(36)
+    straight(750, accel=(2000, 2000)) #400
+    straight(-20, accel=(2000, 2000))
+    straight(-300)
+    # # turn_to(13, absolute=False)
     run_motor(ra, seconds=1, wait_done=True)
-    # turn_to(30)
-    straight(275)
-    run_motor(la, speed=540, seconds=1, wait_done=True)
+    # # turn_to(30)
+    # straight(275)
+    # run_motor(la, speed=540, seconds=1, wait_done=True)
+    turn_to(-15, absolute=False)
+    straight(-600)
 def run6():
     """
     Eat Nuts!
