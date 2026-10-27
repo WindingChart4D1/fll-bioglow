@@ -49,9 +49,17 @@ def run3():
     turn_to(0)
     straight(-10)
     run_motor(lm, seconds=1, speed=-540, wait_done=False); run_motor(rm, seconds=1, speed=-200, wait_done=False)
-    wait(1500)
-    run_motor(lm, seconds=1, speed=200, wait_done=False); run_motor(rm, seconds=1, speed=540, wait_done=False)
-    wait(1500)
+    wait(1250)
+    run_motor(lm, seconds=1, speed=-540, wait_done=False); run_motor(rm, seconds=1, speed=20, wait_done=False)
+    # run_motor(lm, seconds=1, speed=200, wait_done=False); run_motor(rm, seconds=1, speed=540, wait_done=False)
+    wait(1250)
+    straight(15)
+    turn_to(-55)
+    straight(150)
+    run_motor(lm, seconds=1.5, speed=540, wait_done=False); run_motor(rm, seconds=1.5, speed=300, wait_done=False)
+    wait(1600)
+    run_motor(lm, seconds=3.2, speed=540, wait_done=False); run_motor(rm, seconds=3.2, speed=510, wait_done=False)
+    wait(3350)
 def run4():
     """
     Ant Evicting
