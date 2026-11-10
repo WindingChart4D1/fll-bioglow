@@ -3,14 +3,10 @@ from robot_setup import *
 """
 straight(distance(mm), speed(max 540), accel(max 1000, 1000))
 turn_to(heading, absolute=True, wait_done=True)
-run_motor(motor, degrees, speed=500, wait_done=False)
+run_motor(motor, degrees=None, seconds=None, speed=500, wait_done=False)
 """
 
 def run1():
-    set_values("bare")
-    turn_to(90)
-
-def run2():
     """
     The Seed Heist
     missions 2 and 3
@@ -30,6 +26,29 @@ def run2():
     straight(525)
     run_motor(ra, speed=540, seconds=0.7)
     straight(-475)
+    for i in range(2):
+        run_motor(rm, speed=540, seconds=0.25)
+        run_motor(lm, speed=540, seconds=0.25)
+    straight(-15)
+    run_motor(la, speed=540, seconds=1)
+
+def run2():
+    set_values("bare")
+    # run_motor(lm, seconds=2.25, speed=540, wait_done=False); run_motor(rm, seconds=2.25, speed=420, wait_done=False)
+    # wait(2300)
+    # turn_to(35)
+    # straight(75)
+    # wait(100)
+    # run_motor(lm, seconds=1, speed=275, wait_done=False); run_motor(rm, seconds=1, speed=540, wait_done=False)
+    # wait(1100)
+    straight(100)
+    turn_to(37)
+    straight(615)
+    turn_to(20)
+    straight(10)
+    turn_to(0)
+    straight(200, speed=200)
+    straight(500)
 
 def run3():
     """
