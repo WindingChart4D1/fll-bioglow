@@ -111,38 +111,23 @@ def run4():
     straight(490)
     turn_to(-15)
     straight(35)
-    run_motor(ra, seconds=0.85, speed=-200, wait_done=True)
+    run_motor(ra, seconds=0.85, speed=-300, wait_done=True)
     turn_to(-55)
+    run_motor(ra, seconds=0.55, speed=-350, wait_done=False)
     straight(219)
     turn_to(0) #-2.5
     straight(140, speed=200) #50
     # straight(-12, speed=250)
+    robot.settings(turn_rate=75, turn_acceleration=150)
     turn_to(19)
+    straight(15)
+    straight(-60)
+    straight(100)
     straight(-80)
-    straight(60)
-    straight(-55)
     turn_to(-25)
     straight(-750)
 
-
 def run5():
-    """
-    mission 13 + pick up seed
-    """
-    set_values("bare")
-    straight(35)
-    turn_to(36)
-    straight(750, accel=(2000, 2000)) #400
-    straight(-20, accel=(2000, 2000))
-    straight(-300)
-    # # turn_to(13, absolute=False)
-    run_motor(ra, seconds=1, wait_done=True)
-    # # turn_to(30)
-    # straight(275)
-    # run_motor(la, speed=540, seconds=1, wait_done=True)
-    turn_to(-15, absolute=False)
-    straight(-600)
-def run6():
     """
     Eat Nuts!
     mission 14
@@ -152,12 +137,32 @@ def run6():
     straight(310)
     run_motor(la, speed=-540, seconds=0.85, wait_done=True)
     straight(30)
-    run_motor(ra, speed=-350, seconds=3.25, wait_done=True)
+    run_motor(ra, speed=-540, seconds=2.5, wait_done=True)
+    # ra.run_until_stalled(-540)
     straight(-45)
     straight(45)
     run_motor(la, speed=540, seconds=1)
     wait(250)
     straight(-400)
+
+def run6():
+#     """
+#     mission 13 + pick up seed
+#     """
+#     set_values("bare")
+#     straight(35)
+#     turn_to(36)
+#     straight(750, accel=(2000, 2000)) #400
+#     straight(-20, accel=(2000, 2000))
+#     straight(-300)
+#     # # turn_to(13, absolute=False)
+#     run_motor(ra, seconds=1, wait_done=True)
+#     # # turn_to(30)
+#     # straight(275)
+#     # run_motor(la, speed=540, seconds=1, wait_done=True)
+#     turn_to(-15, absolute=False)
+#     straight(-600)
+    return
 
 def run7():
     """
