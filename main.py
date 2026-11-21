@@ -33,6 +33,9 @@ def run1():
     run_motor(la, speed=540, seconds=1)
 
 def run2():
+    """
+    Uprooting the Forest
+    """
     set_values("bare")
     # run_motor(lm, seconds=2.25, speed=540, wait_done=False); run_motor(rm, seconds=2.25, speed=420, wait_done=False)
     # wait(2300)
@@ -44,14 +47,16 @@ def run2():
     straight(100)
     turn_to(37)
     straight(575)
-    # turn_to(0)
-    # straight(5)
-    turn_to(-1)
-    straight(200, speed=200)
-    # straight(-10)
+    turn_to(0)
+    straight(200, accel=(150,400))
+    turn_to(0)
     straight(500)
+    wait(200)
     straight(-50)
-    straight(150)
+    turn_to(0)
+    straight(150, accel=(150,400)) 
+    straight(-27)
+    turn_to(0)
     #turn_to(1)
     # for i in range(5):
     #     straight(25, accel=(1000, 1000))
@@ -59,41 +64,43 @@ def run2():
     #straight(-75)
     #straight(100, accel=(1000, 1000))
     # run_motor(rm, seconds=0.75)
-    run_motor(la, seconds=1, speed=-540)
+    run_motor(la, degrees=310, speed=-1000)
     wait(1000)
-    run_motor(lm, seconds=1, speed=-350, wait_done=False); run_motor(rm, seconds=1, speed=-540, wait_done=False)
-    wait(1250)
-    straight(-650)
+    straight(-200)
+    turn_to(30)
+    straight(-750)
 
 def run3():
     """
-    Placeholder name
-    drone
+    Drone Launch
     """
     set_values("bare")
-    straight(600, accel=(100, 1000))
-    turn_to(-21)
-    straight(55)
-    turn_to(-25)
-    straight(-25)
-    turn_to(-28, absolute=False)
-    straight(20)
-    run_motor(la, seconds=1, speed=540)
-    wait(1000)
+    straight(545, accel=(150,400))
+    run_motor(rm, degrees=130, speed=200, wait_done=True)
+    straight(50)
+    straight(-72)
+    run_motor(rm, degrees=190, speed=540, wait_done=True)
+    straight(-40) 
+    #dropping attachment
+    turn_to(12, absolute=False) #12p
+    run_motor(ra, degrees=170, speed=500, wait_done=True)
+    wait(500)
+    """End of drone mission"""
+    turn_to(-80)
+    straight(310)
     turn_to(0)
-    straight(-10)
-    run_motor(lm, seconds=1, speed=-540, wait_done=False); run_motor(rm, seconds=1, speed=-200, wait_done=False)
-    wait(1250)
-    run_motor(lm, seconds=1, speed=-540, wait_done=False); run_motor(rm, seconds=1, speed=20, wait_done=False)
-    # run_motor(lm, seconds=1, speed=200, wait_done=False); run_motor(rm, seconds=1, speed=540, wait_done=False)
-    wait(1250)
-    straight(15)
-    turn_to(-55)
-    straight(150)
-    run_motor(lm, seconds=1.5, speed=540, wait_done=False); run_motor(rm, seconds=1.5, speed=300, wait_done=False)
-    wait(1600)
-    run_motor(lm, seconds=3.2, speed=540, wait_done=False); run_motor(rm, seconds=3.2, speed=510, wait_done=False)
-    wait(3350)
+    straight(105)
+    run_motor(la, speed=1000, seconds=0.84)
+    wait(500)
+    """end of monster dropping mission"""
+    straight(185)
+    turn_to(24)
+    straight(100)
+    run_motor(la, speed=-200, seconds=1.10)
+    wait(750)
+    """end of collecting seed"""
+    straight(650)
+
 def run4():
     """
     Ant Evicting
@@ -104,7 +111,7 @@ def run4():
     straight(490)
     turn_to(-15)
     straight(35)
-    run_motor(ra, seconds=0.85, wait_done=True)
+    run_motor(ra, seconds=0.85, speed=-200, wait_done=True)
     turn_to(-55)
     straight(219)
     turn_to(0) #-2.5
@@ -152,6 +159,17 @@ def run6():
     wait(250)
     straight(-400)
 
+def run7():
+    """
+    Wheel Washing
+    """
+    set_values("bare")
+    for i in range(3):
+        straight(600)
+        for i in range(2):
+            straight(-50)
+            straight(50)
+            straight(-600)
 
 
 RUNS = {
@@ -160,7 +178,8 @@ RUNS = {
     3: run3,
     4: run4,
     5: run5,
-    6: run6
+    6: run6,
+    7: run7
 }
 
 start_menu(RUNS)
