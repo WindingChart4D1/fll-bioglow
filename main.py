@@ -101,31 +101,47 @@ def run3():
     """end of collecting seed"""
     straight(650)
 
+# def run4():
+#     """
+#     Ant Evicting
+#     missions 6, 7, 11
+#     seems to be mostly consistent, very occasionally misses the seed 
+#     """
+#     set_values("bare")
+#     straight(490)
+#     turn_to(-15)
+#     straight(35)
+#     run_motor(ra, seconds=0.85, speed=-300, wait_done=True)
+#     turn_to(-55)
+#     run_motor(ra, seconds=0.55, speed=-350, wait_done=False)
+#     straight(219)
+#     turn_to(0) #-2.5
+#     straight(140, speed=200) #50
+#     # straight(-12, speed=250)
+#     robot.settings(turn_rate=75, turn_acceleration=150)
+#     turn_to(19)
+#     straight(15)
+#     straight(-60)
+#     straight(100)
+#     straight(-80)
+#     turn_to(-25)
+#     straight(-750)
+
 def run4():
     """
-    Ant Evicting
-    missions 6, 7, 11
-    seems to be mostly consistent, very occasionally misses the seed 
+    Ant Evicting (from the back)
+    missions 6, 7, 11, 12, 15
     """
     set_values("bare")
-    straight(490)
-    turn_to(-15)
-    straight(35)
-    run_motor(ra, seconds=0.85, speed=-300, wait_done=True)
-    turn_to(-55)
-    run_motor(ra, seconds=0.55, speed=-350, wait_done=False)
-    straight(219)
-    turn_to(0) #-2.5
-    straight(140, speed=200) #50
-    # straight(-12, speed=250)
-    robot.settings(turn_rate=75, turn_acceleration=150)
-    turn_to(19)
-    straight(15)
-    straight(-60)
-    straight(100)
-    straight(-80)
-    turn_to(-25)
-    straight(-750)
+    straight(700)
+    run_motor(la, speed=540, seconds=1.2, wait_done=True)
+    turn_to(40)
+    straight(175, speed=150, accel=(250, 500))
+    # run_motor(la, speed=540, seconds=1.5, wait_done=True)
+    la.dc(-100)
+    wait(1500)
+    la.dc(0)
+
 
 def run5():
     """
