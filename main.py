@@ -145,7 +145,7 @@ def run5():
     wait(250)
     straight(-400)
 
-def run6():
+# def run6():
 #     """
 #     mission 13 + pick up seed
 #     """
@@ -162,9 +162,8 @@ def run6():
 #     # run_motor(la, speed=540, seconds=1, wait_done=True)
 #     turn_to(-15, absolute=False)
 #     straight(-600)
-    return
 
-def run7():
+def run6():
     """
     Wheel Washing
     """
@@ -183,8 +182,8 @@ RUNS = {
     3: run3,
     4: run4,
     5: run5,
-    6: run6,
-    7: run7
+    6: run6
+    # 7: run7
 }
 
 start_menu(RUNS)
