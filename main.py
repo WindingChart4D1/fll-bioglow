@@ -111,6 +111,8 @@ def run3():
 #     straight(-750)
 
 def run4():
+
+def run5():
     """
     Ant Evicting (from the back)
     missions 6, 7, 11, 12, 15
@@ -143,24 +145,6 @@ def run4():
     straight(-855)
 
 
-def run5():
-    """
-    Eat Nuts!
-    mission 14
-    100% accuracy/consistency
-    """
-    set_values("bare")
-    straight(310)
-    run_motor(la, speed=-540, seconds=0.85, wait_done=True)
-    straight(30)
-    run_motor(ra, speed=-540, seconds=2.5, wait_done=True)
-    # ra.run_until_stalled(-540)
-    straight(-45)
-    straight(45)
-    run_motor(la, speed=540, seconds=1)
-    wait(250)
-    straight(-400)
-
 # def run6():
 #     """
 #     mission 13 + pick up seed
@@ -181,6 +165,24 @@ def run5():
 
 def run6():
     """
+    Eat Nuts!
+    mission 14
+    100% accuracy/consistency
+    """
+    set_values("bare")
+    straight(310)
+    run_motor(la, speed=-540, seconds=0.85, wait_done=True)
+    straight(30)
+    run_motor(ra, speed=-540, seconds=2.5, wait_done=True)
+    # ra.run_until_stalled(-540)
+    straight(-45)
+    straight(45)
+    run_motor(la, speed=540, seconds=1)
+    wait(250)
+    straight(-400)
+
+def run7():
+    """
     Wheel Washing
     """
     set_values("bare")
@@ -199,7 +201,7 @@ RUNS = {
     4: run4,
     5: run5,
     6: run6
-    # 7: run7
+    7: run7
 }
 
 start_menu(RUNS)
