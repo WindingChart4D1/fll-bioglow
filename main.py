@@ -111,6 +111,28 @@ def run3():
 #     straight(-750)
 
 def run4():
+    """
+    The Shovel
+    """
+    set_values("bare")
+    straight(340)
+    run_motor(la, seconds=0.5, speed=-540, wait_done=True)
+    straight(-40)
+    run_motor(ra, seconds=0.5, speed=540, wait_done=False)
+    wait(500)
+    straight(40)
+    straight(-75)
+    # turn_to(-10)
+    wait(1000)
+    run_motor(ra, seconds=0.2, speed=-150, wait_done=True)
+    turn_to(-5)
+    # run_motor(lm, seconds=1.5, speed=-450); run_motor(rm, seconds=1.5, speed=-350)
+    # wait(1750)
+    # turn_to(-10)
+    straight(-120)
+    run_motor(ra, seconds=0.5, speed=-200, wait_done=True)
+    # turn_to(-5)
+    straight(-300)
 
 def run5():
     """
@@ -200,7 +222,7 @@ RUNS = {
     3: run3,
     4: run4,
     5: run5,
-    6: run6
+    6: run6,
     7: run7
 }
 
