@@ -15,15 +15,15 @@ def run1():
     set_values("bare")
     straight(390)
     straight(-350, accel=(500, 500))
-    print(robot.angle())
+    # print(robot.angle())
     # turn_to(0)
     # straight(-210)
     # turn_to(45)
     # straight(200)
     # turn_to(50)
     turn_to(45)
-    run_motor(ra, speed=-540, seconds=1.125)
-    straight(527)
+    run_motor(ra, speed=-540, seconds=1.13)
+    straight(532)
     run_motor(ra, speed=400, seconds=0.7)
     straight(-475, speed=500)
     for i in range(2):
@@ -232,4 +232,4 @@ RUNS = {
     7: run7
 }
 
-start_menu(RUNS)
+start_menu(RUNS)n 
