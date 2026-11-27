@@ -44,6 +44,7 @@ def straight(distance, speed=None, accel=None, then=Stop.HOLD):
 def turn_to(heading, absolute=True, wait_done=True):
     robot.turn(heading, absolute=absolute, wait=wait_done)
 
+
 def run_motor(motor, degrees=None, speed=500, seconds=None, wait_done=False):
     if seconds is not None:
         motor.run_time(speed, seconds * 1000, wait=wait_done)
