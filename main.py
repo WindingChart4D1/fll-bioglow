@@ -23,14 +23,12 @@ def run1():
     # turn_to(50)
     turn_to(45)
     run_motor(ra, speed=-540, seconds=1.125)
-    straight(525)
-    run_motor(ra, speed=540, seconds=0.7)
-    straight(-475)
+    straight(527)
+    run_motor(ra, speed=400, seconds=0.7)
+    straight(-475, speed=500)
     for i in range(2):
         run_motor(rm, speed=540, seconds=0.25)
         run_motor(lm, speed=540, seconds=0.25)
-    straight(-15)
-    run_motor(la, speed=540, seconds=1)
 
 def run2():
     """
@@ -40,18 +38,17 @@ def run2():
     run_motor(la, degrees=100, speed=-500)
     straight(130)
     turn_to(37)
-    straight(535)
+    straight(560)
     run_motor(la, speed=500, seconds=1)
     turn_to(0)
-    straight(200, accel=(150, 400))
-    straight(225)
-    straight(-40)
-    # turn_to(35)
+    straight(400)
+    turn_to(0)
+    run_motor(rm, degrees=10, speed=400, wait_done=True)
+    straight(150)
+    straight(-50)
+    straight(70)
     run_motor(la, degrees=310, speed=-540, wait_done=True)
     wait(1000)
-    run_motor(la, speed=540, seconds=1.5)
-    straight(-5)
-    straight(15)
     straight(-200)
     turn_to(30)
     straight(-750, accel=(1000, 1000))
@@ -65,7 +62,7 @@ def run3():
     run_motor(rm, degrees=130, speed=200, wait_done=True)
     straight(50)
     straight(-72)
-    run_motor(rm, degrees=190, speed=540, wait_done=True)
+    run_motor(rm, degrees=198, speed=540, wait_done=True)
     straight(-40) 
     #dropping attachment
     turn_to(12, absolute=False) #12p
@@ -132,9 +129,9 @@ def run4():
     # run_motor(lm, seconds=1.5, speed=-450); run_motor(rm, seconds=1.5, speed=-350)
     # wait(1750)
     # turn_to(-10)
-    straight(-120)
+    straight(-117)
     run_motor(ra, seconds=0.5, speed=-200, wait_done=True)
-    # turn_to(-5)
+    turn_to(-5) # get rid of this ?
     straight(-300)
 
 def run5():
@@ -157,17 +154,18 @@ def run5():
     wait(200)
     straight(-115, speed=300)
     wait(250)
-    turn_to(77)
+    turn_to(75.5) # used to be 77
     straight(150)
     wait(100)
-    straight(-550, accel=(500, 500))
+    straight(-500, accel=(500, 500))
     turn_to(34)
-    straight(300, speed=75, accel=(750, 500))
-    straight(-95)
+    straight(110)
+    straight(190, speed=75, accel=(750, 500)) #speed used to be 75
+    straight(-100)
     # turn_to(34)
     # straight(-40)
-    turn_to(-45)
-    straight(-855)
+    turn_to(-40)
+    straight(-900)
 
 
 # def run6():
@@ -204,6 +202,9 @@ def run6():
     straight(45)
     run_motor(la, speed=540, seconds=1)
     wait(250)
+    for i in range(2):
+        straight(-50)
+        straight(55)
     straight(-400)
 
 def run7():
