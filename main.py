@@ -58,11 +58,11 @@ def run3():
     Drone Launch
     """
     set_values("bare")
-    straight(545, accel=(150,400))
+    straight(530, accel=(150,400))
     run_motor(rm, degrees=130, speed=200, wait_done=True)
     straight(50)
     straight(-72)
-    run_motor(rm, degrees=198, speed=540, wait_done=True)
+    run_motor(rm, degrees=245, speed=540, wait_done=True)
     straight(-40) 
     #dropping attachment
     turn_to(12, absolute=False) #12p
@@ -72,7 +72,7 @@ def run3():
     turn_to(-80)
     straight(310)
     turn_to(0)
-    straight(105)
+    straight(120)
     run_motor(la, speed=1000, seconds=0.84)
     wait(500)
     """end of monster dropping mission"""
@@ -123,15 +123,16 @@ def run4():
     straight(40)
     straight(-75)
     # turn_to(-10)
-    wait(1000)
+    # wait(1000)
     run_motor(ra, seconds=0.2, speed=-150, wait_done=True)
     turn_to(-5)
     # run_motor(lm, seconds=1.5, speed=-450); run_motor(rm, seconds=1.5, speed=-350)
     # wait(1750)
     # turn_to(-10)
     straight(-117)
-    run_motor(ra, seconds=0.5, speed=-200, wait_done=True)
-    turn_to(-5) # get rid of this ?
+    run_motor(ra, seconds=0.5, speed=-200)
+    turn_to(-7) # get rid of this ?
+    run_motor(la, seconds=0.75, speed=-200)
     straight(-300)
 
 def run5():
@@ -142,6 +143,7 @@ def run5():
     set_values("bare")
     straight(710)
     run_motor(la, speed=540, seconds=1.2, wait_done=True)
+    straight(5)
     turn_to(42)
     straight(175, accel=(250, 500))
     run_motor(la, speed=-540, seconds=1.7, wait_done=True)
