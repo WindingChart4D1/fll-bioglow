@@ -16,11 +16,6 @@ def run1():
     straight(390)
     straight(-350, accel=(500, 500))
     print(robot.angle())
-    # turn_to(0)
-    # straight(-210)
-    # turn_to(45)
-    # straight(200)
-    # turn_to(50)
     turn_to(45)
     run_motor(ra, speed=-540, seconds=1.125)
     straight(527)
@@ -68,47 +63,21 @@ def run3():
     turn_to(12, absolute=False) #12p
     run_motor(ra, degrees=170, speed=500, wait_done=True)
     wait(500)
-    """End of drone mission"""
+    # End of drone mission
     turn_to(-80)
     straight(310)
     turn_to(0)
     straight(120)
     run_motor(la, speed=1000, seconds=0.84)
     wait(500)
-    """end of monster dropping mission"""
+    # end of monster dropping mission
     straight(185)
     turn_to(24)
     straight(100)
     run_motor(la, speed=-200, seconds=1.10)
     wait(750)
-    """end of collecting seed"""
+    # end of collecting seed
     straight(650)
-
-# def run4():
-#     """
-#     Ant Evicting
-#     missions 6, 7, 11
-#     seems to be mostly consistent, very occasionally misses the seed 
-#     """
-#     set_values("bare")
-#     straight(490)
-#     turn_to(-15)
-#     straight(35)
-#     run_motor(ra, seconds=0.85, speed=-300, wait_done=True)
-#     turn_to(-55)
-#     run_motor(ra, seconds=0.55, speed=-350, wait_done=False)
-#     straight(219)
-#     turn_to(0) #-2.5
-#     straight(140, speed=200) #50
-#     # straight(-12, speed=250)
-#     robot.settings(turn_rate=75, turn_acceleration=150)
-#     turn_to(19)
-#     straight(15)
-#     straight(-60)
-#     straight(100)
-#     straight(-80)
-#     turn_to(-25)
-#     straight(-750)
 
 def run4():
     """
@@ -122,16 +91,11 @@ def run4():
     wait(500)
     straight(40)
     straight(-75)
-    # turn_to(-10)
-    # wait(1000)
     run_motor(ra, seconds=0.2, speed=-150, wait_done=True)
     turn_to(-5)
-    # run_motor(lm, seconds=1.5, speed=-450); run_motor(rm, seconds=1.5, speed=-350)
-    # wait(1750)
-    # turn_to(-10)
     straight(-117)
     run_motor(ra, seconds=0.5, speed=-200)
-    turn_to(-7) # get rid of this ?
+    turn_to(-7)
     run_motor(la, seconds=0.75, speed=-200)
     straight(-300)
 
@@ -147,46 +111,21 @@ def run5():
     turn_to(42)
     straight(175, accel=(250, 500))
     run_motor(la, speed=-540, seconds=1.7, wait_done=True)
-    # la.dc(-100)
-    # wait(1500)
-    # la.dc(0)
     wait(250)
-    # run_motor(lm, speed=540, seconds=0.5, wait_done=True)
     run_motor(la, speed=540, seconds=1.75)
     wait(200)
     straight(-115, speed=300)
     wait(250)
-    turn_to(75.5) # used to be 77
+    turn_to(75.5)
     straight(150)
     wait(100)
     straight(-500, accel=(500, 500))
     turn_to(34)
     straight(110)
-    straight(190, speed=75, accel=(750, 500)) #speed used to be 75
+    straight(190, speed=75, accel=(750, 500))
     straight(-100)
-    # turn_to(34)
-    # straight(-40)
     turn_to(-40)
     straight(-900)
-
-
-# def run6():
-#     """
-#     mission 13 + pick up seed
-#     """
-#     set_values("bare")
-#     straight(35)
-#     turn_to(36)
-#     straight(750, accel=(2000, 2000)) #400
-#     straight(-20, accel=(2000, 2000))
-#     straight(-300)
-#     # # turn_to(13, absolute=False)
-#     run_motor(ra, seconds=1, wait_done=True)
-#     # # turn_to(30)
-#     # straight(275)
-#     # run_motor(la, speed=540, seconds=1, wait_done=True)
-#     turn_to(-15, absolute=False)
-#     straight(-600)
 
 def run6():
     """
@@ -199,7 +138,6 @@ def run6():
     run_motor(la, speed=-540, seconds=0.85, wait_done=True)
     straight(30)
     run_motor(ra, speed=-540, seconds=2.5, wait_done=True)
-    # ra.run_until_stalled(-540)
     straight(-45)
     straight(45)
     run_motor(la, speed=540, seconds=1)

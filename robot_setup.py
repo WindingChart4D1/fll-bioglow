@@ -5,6 +5,7 @@ from pybricks.robotics import DriveBase
 from pybricks.tools import wait, StopWatch
 
 # defining robot values
+
 hub = PrimeHub()
 hub.display.orientation(up=Side.LEFT)
 hub.imu.settings(heading_correction=361)
@@ -17,6 +18,7 @@ robot = DriveBase(lm, rm, wheel_diameter=62.4, axle_track=137.5)
 robot.use_gyro(True)
 
 # settings for each setting of robot
+
 VALUES = {
     "bare": {"speed": 540, "accel": (1000, 500), "turn_rate": 90, "turn_accel": 300},
 }
@@ -53,6 +55,7 @@ def run_motor(motor, degrees=None, speed=500, seconds=None, wait_done=False):
 # menu code
 
 # what leds to turn on in each row for each digit
+
 DIGITS = {
     0: ["111", "101", "101", "101", "111"],
     1: ["010", "110", "010", "010", "111"],
@@ -115,6 +118,7 @@ def menu(options, index):
             return index
 
 # main menu loop
+
 def start_menu(runs):
     while not hub.imu.ready():
         wait(10)
@@ -136,40 +140,3 @@ def start_menu(runs):
         while not (la.done() and ra.done() and robot.done()) and timer.time() < 5000:
             wait(10)
         robot.stop(); la.stop(); ra.stop()
-
-# robot.straight(500) #forward distance in mm
-
-# print("waiting now")
-# wait(3000)
-# print("Distance:", robot.distance(), "mm")
-# print("Heading error:", robot.angle(), "degrees")
-
-# wait(100)
-
-# robot.turn(90) # turn 90 degrees
-# # timer = StopWatch()
-# # while not robot.done() and timer.time() < 3000:
-# #     wait(10)
-
-# # for i in range(10):
-# #     print("Angle:", robot.angle())
-# #     print("L Load:", lm.load())
-# #     print("R Load:", rm.load())
-# #     wait(200)
-# for i in range(4):
-#     robot.turn(360)
-
-# turn(90)
-
-# print("waiting now")
-# wait(500)
-# print("Turn result:", robot.angle(), "deg")
-# print("Done:", robot.done())
-# print("Time:", timer.time(), "ms")
-# print("Stalled:", robot.stalled())
-
-# turn(-45)
-
-# print("waiting now")
-# wait(500)
-# print("Turn result:", robot.angle(), "deg")
